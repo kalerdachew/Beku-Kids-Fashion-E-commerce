@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beku Kids.com|Little styles, Big Smiles</title>
+     <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+          <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+            <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body>
+    <h1 style="text-align: center;">Beku Kids Fashion</h1>
+    <h1 style="text-align: center;" lang="amharic">ቤኩ የህፃናት ፋሽን</h1>
+   <!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand brand-name" href="index.html">
+            <span class="brand-icon">🧸</span>
+            Beku <span>Kids Fashion</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html"
+                       data-en="Home" data-am="መነሻ">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="shop.html"
+                       data-en="Shop" data-am="ሱቅ">Shop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories"
+                       data-en="Categories" data-am="ምድቦች">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about"
+                       data-en="About Us" data-am="ስለ እኛ">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact"
+                       data-en="Contact" data-am="ያግኙን">Contact</a>
+                </li>
+            </ul>
+
+            <div class="nav-actions d-flex align-items-center gap-3">
+                <button class="language-btn" id="languageToggle">አማ</button>
+                <a href="cart.html" class="cart-link">
+                    <i class="bi bi-bag-heart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 hero-content">
+                <span class="hero-label"
+                      data-en="✨ Welcome to Becu Kids Fashion"
+                      data-am="✨ ወደ ቤኩ የህፃናት ፋሽን እንኳን በደህና መጡ">
+                    ✨ Welcome to Beku Kids Fashion
+                </span>
+
+                <h1 data-en="Little Styles, Big Smiles!"
+                    data-am="ትንንሽ ቅንጦቶች፣ ትልቅ ፈገግታ!">
+                    Little Styles, Big Smiles!
+                </h1>
+
+                <p data-en="Discover beautiful, comfortable and colorful clothing for your little ones."
+                   data-am="ለልጆቻችሁ የሚያምሩ፣ ምቹ እና ቀለማት ያሏቸውን ልብሶች ያግኙ።">
+                    Discover beautiful, comfortable and colorful clothing
+                    for your little ones.
+                </p>
+
+                <a href="pages/shop.html" class="btn btn-shop"
+                   data-en="Explore Collection"
+                   data-am="ምርቶቻችንን ይመልከቱ">
+                    Explore Collection
+                </a>
+            </div>
+
+            <div class="col-lg-6 hero-image">
+                <div class="hero-image-box">
+                    <div class="hero-emoji">👧🏻 👦🏽</div>
+                    <span class="floating-star star-one">⭐</span>
+                    <span class="floating-star star-two">💛</span>
+                    <span class="floating-star star-three">🌈</span>
+                    <div class="hero-image-caption">
+                        Cute outfits for little adventures!
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories-section py-5" id="categories">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="small-heading"
+                  data-en="SHOP BY CATEGORY"
+                  data-am="በምድብ ይምረጡ">SHOP BY CATEGORY</span>
+
+            <h2 data-en="Find Their Favorite Style"
+                data-am="የሚወዷቸውን ቅንጦቶች ያግኙ">
+                Find Their Favorite Style
+            </h2>
+        </div>
+
+        <div class="row g-4 mt-3">
+
+            <div class="col-md-4">
+                <a href="shop.html?category=boys"
+                   class="category-card boys-card">
+                    <span class="category-emoji">👦</span>
+                    <h3 data-en="Boys Collection"
+                        data-am="የወንዶች ልብሶች">Boys Collection</h3>
+                    <span data-en="Explore Now →" data-am="አሁን ይመልከቱ →">
+                        Explore Now →
+                    </span>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="shop.html?category=girls"
+                   class="category-card girls-card">
+                    <span class="category-emoji">👧</span>
+                    <h3 data-en="Girls Collection"
+                        data-am="የሴቶች ልብሶች">Girls Collection</h3>
+                    <span data-en="Explore Now →" data-am="አሁን ይመልከቱ →">
+                        Explore Now →
+                    </span>
+                </a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="shop.html?category=babies"
+                   class="category-card babies-card">
+                    <span class="category-emoji">👶</span>
+                    <h3 data-en="Baby Collection"
+                        data-am="የህፃናት ልብሶች">Baby Collection</h3>
+                    <span data-en="Explore Now →" data-am="አሁን ይመልከቱ →">
+                        Explore Now →
+                    </span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section py-5">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="small-heading"
+                  data-en="OUR COLLECTION"
+                  data-am="የእኛ ምርቶች">OUR COLLECTION</span>
+
+            <h2 data-en="Popular Products"
+                data-am="ተወዳጅ ምርቶች">Popular Products</h2>
+        </div>
+
+        <div class="row g-4 mt-3">
+
+            <!-- Product 1 -->
+            <div class="col-6 col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600"
+                             alt="Children's clothing">
+                        <span class="product-badge">New</span>
+                    </div>
+                    <div class="product-info">
+                        <h5 data-en="Cute Kids Outfit" data-am="የሚያምር የልጆች ልብስ">
+                            Cute Kids Outfit
+                        </h5>
+                        <p class="price">Br 850</p>
+                        <button class="btn btn-add add-to-cart"
+                                data-id="1" data-name="Cute Kids Outfit"
+                                data-price="850"
+                                data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-6 col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600"
+                             alt="Children's fashion">
+                    </div>
+                    <div class="product-info">
+                        <h5 data-en="Kids Summer Wear" data-am="የበጋ የልጆች ልብስ">
+                            Kids Summer Wear
+                        </h5>
+                        <p class="price">Br 650</p>
+                        <button class="btn btn-add add-to-cart"
+                                data-id="2" data-name="Kids Summer Wear"
+                                data-price="650"
+                                data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-6 col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600"
+                             alt="Kids outfit">
+                    </div>
+                    <div class="product-info">
+                        <h5 data-en="Baby Fashion Set" data-am="የህፃናት የልብስ ስብስብ">
+                            Baby Fashion Set
+                        </h5>
+                        <p class="price">Br 950</p>
+                        <button class="btn btn-add add-to-cart"
+                                data-id="3" data-name="Baby Fashion Set"
+                                data-price="950"
+                                data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="col-6 col-md-3">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600"
+                             alt="Children's clothing">
+                    </div>
+                    <div class="product-info">
+                        <h5 data-en="Little Star Dress" data-am="የትንሽ ኮከብ ቀሚስ">
+                            Little Star Dress
+                        </h5>
+                        <p class="price">Br 1,100</p>
+                        <button class="btn btn-add add-to-cart"
+                                data-id="4" data-name="Little Star Dress"
+                                data-price="1100"
+                                data-en="Add to Cart" data-am="ወደ ጋሪ ጨምር">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section py-5" id="about">
+    <div class="container text-center">
+        <h2 data-en="Why Choose Becu Kids Fashion?"
+            data-am="ለምን ቤኩ የህፃናት ፋሽንን ይመርጣሉ?">
+            Why Choose Becu Kids Fashion?
+        </h2>
+
+        <p data-en="We believe every child deserves comfort, confidence and style."
+           data-am="እያንዳንዱ ልጅ ምቾት፣ በራስ መተማመን እና ውበት ሊኖረው ይገባል ብለን እናምናለን።">
+            We believe every child deserves comfort, confidence and style.
+        </p>
+
+        <div class="row g-4 mt-3">
+            <div class="col-md-4">
+                <h3>💛</h3>
+                <h5>Quality Clothing</h5>
+                <p>Comfortable clothes for little ones.</p>
+            </div>
+            <div class="col-md-4">
+                <h3>🌈</h3>
+                <h5>Colorful Styles</h5>
+                <p>Beautiful styles for every occasion.</p>
+            </div>
+            <div class="col-md-4">
+                <h3>🚚</h3>
+                <h5>Easy Ordering</h5>
+                <p>Simple and convenient shopping.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer-section" id="contact">
+    <div class="container text-center">
+        <h3>🧸 Beku Kids Fashion</h3>
+        <p>Little Styles, Big Smiles!</p>
+        <p>Contact us: Your phone number here</p>
+        <div class="footer-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+        </div>
+        <hr>
+        <p>© 2026 Becu Kids Fashion. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="js/products.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

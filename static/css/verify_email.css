@@ -1,0 +1,354 @@
+
+:root {
+    --primary: #20b8b0;
+    --primary-dark: #159b95;
+    --pink: #ff8fa3;
+    --yellow: #ffd166;
+    --dark: #30343b;
+    --muted: #777f89;
+    --light: #fffaf7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+.verification-wrapper {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* BRAND SECTION */
+
+.verification-brand {
+    min-height: 100vh;
+    padding: 45px 55px;
+    background: linear-gradient(145deg, #20b8b0, #159b95);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.brand-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-logo i {
+    color: var(--pink);
+    margin-right: 8px;
+}
+
+.brand-logo strong {
+    color: var(--yellow);
+}
+
+.brand-content {
+    max-width: 470px;
+    position: relative;
+    z-index: 2;
+    margin: auto 0;
+    padding: 65px 0;
+}
+
+.brand-tag {
+    display: inline-block;
+    background: rgba(255,255,255,.16);
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.brand-content h1 {
+    font-size: clamp(35px, 4vw, 53px);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.brand-content p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.9);
+}
+
+.brand-decoration {
+    margin-top: 45px;
+    width: 130px;
+    height: 130px;
+    border-radius: 35px;
+    background: rgba(255,255,255,.17);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    color: var(--yellow);
+    transform: rotate(-8deg);
+}
+
+.brand-footer {
+    font-size: 13px;
+    color: rgba(255,255,255,.85);
+}
+
+/* RIGHT SECTION */
+
+.verification-section {
+    min-height: 100vh;
+    padding: 30px 55px;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-link {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: var(--primary-dark);
+}
+
+.language-btn {
+    background: white;
+    color: var(--primary-dark);
+    border: 1px solid var(--primary);
+    padding: 8px 17px;
+    border-radius: 25px;
+    font-weight: 700;
+}
+
+.verification-card {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    text-align: center;
+    padding: 35px 0;
+}
+
+.email-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 25px;
+    margin: 0 auto 25px;
+    background: #e5f8f5;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 37px;
+}
+
+.verification-card h2 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.email-notice {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    text-align: left;
+    padding: 14px;
+    border-radius: 11px;
+    background: #fff4dc;
+    color: #87621a;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.email-notice i {
+    font-size: 20px;
+}
+
+#verificationForm {
+    text-align: left;
+}
+
+#verificationForm label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.code-input-wrapper {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 17px;
+    background: white;
+    border: 1px solid #e2e7e9;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.code-input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(32,184,176,.1);
+}
+
+.code-input-wrapper i {
+    color: var(--primary-dark);
+    font-size: 20px;
+}
+
+.code-input-wrapper input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 12px;
+    color: var(--dark);
+    background: transparent;
+    text-align: center;
+}
+
+.code-input-wrapper input::placeholder {
+    color: #d3d8dc;
+}
+
+.verify-btn {
+    margin-top: 25px;
+    width: 100%;
+    height: 54px;
+    background: var(--primary);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.verify-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.verify-btn i {
+    margin-left: 10px;
+}
+
+.verification-footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.verification-footer a {
+    color: var(--primary-dark);
+    font-weight: 800;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.verification-footer a:hover {
+    color: var(--pink);
+}
+
+.copyright {
+    text-align: center;
+    color: #a0a5ab;
+    font-size: 11px;
+    padding-bottom: 10px;
+}
+
+.message-container {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.message-container .alert {
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .verification-brand {
+        padding: 35px;
+    }
+
+    .verification-section {
+        padding: 25px 35px;
+    }
+}
+
+@media(max-width: 767px) {
+    .verification-wrapper {
+        display: block;
+    }
+
+    .verification-brand {
+        min-height: auto;
+        padding: 30px 25px;
+    }
+
+    .brand-content {
+        padding: 45px 0 20px;
+    }
+
+    .brand-content h1 {
+        font-size: 35px;
+    }
+
+    .brand-decoration {
+        width: 90px;
+        height: 90px;
+        font-size: 45px;
+        margin-top: 25px;
+    }
+
+    .verification-section {
+        min-height: 600px;
+        padding: 25px 22px;
+    }
+
+    .verification-card {
+        padding: 45px 0;
+    }
+
+    .verification-card h2 {
+        font-size: 26px;
+    }
+}

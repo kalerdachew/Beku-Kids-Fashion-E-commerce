@@ -1,0 +1,394 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | Becu Kids Fashion</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Signup CSS -->
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+
+<body>
+
+<div class="signup-wrapper">
+
+    <!-- LEFT BRANDING SECTION -->
+    <div class="signup-brand">
+
+        <a href="{% url 'home' %}" class="brand-logo">
+            <span class="brand-icon">
+                <i class="bi bi-balloon-heart-fill"></i>
+            </span>
+            <span>Becu <strong>Kids</strong></span>
+        </a>
+
+        <div class="brand-content">
+
+            <span class="brand-tagline"
+                  data-en="A LITTLE STYLE, A LOT OF LOVE"
+                  data-am="ትንሽ ውበት፣ ብዙ ፍቅር">
+                A LITTLE STYLE, A LOT OF LOVE
+            </span>
+
+            <h1 data-en="Little Fashionistas Deserve Big Dreams!"
+                data-am="ትንንሽ ፋሽን ወዳዶች ትልቅ ህልም ይገባቸዋል!">
+                Little Fashionistas Deserve Big Dreams!
+            </h1>
+
+            <p data-en="Discover adorable outfits, beautiful styles and special moments with Becu Kids Fashion."
+               data-am="ከቤኩ ኪድስ ፋሽን ውብ ልብሶችን፣ ዘመናዊ ስታይሎችን እና ልዩ ትዝታዎችን ያግኙ።">
+                Discover adorable outfits, beautiful styles and special moments with Becu Kids Fashion.
+            </p>
+
+            <div class="brand-features">
+
+                <div>
+                    <i class="bi bi-heart-fill"></i>
+                    <span data-en="Made with love"
+                          data-am="በፍቅር የተዘጋጀ">
+                        Made with love
+                    </span>
+                </div>
+
+                <div>
+                    <i class="bi bi-stars"></i>
+                    <span data-en="Beautiful kids fashion"
+                          data-am="ውብ የልጆች ፋሽን">
+                        Beautiful kids fashion
+                    </span>
+                </div>
+
+                <div>
+                    <i class="bi bi-bag-heart-fill"></i>
+                    <span data-en="Shopping made easy"
+                          data-am="ቀላል የግዢ ልምድ">
+                        Shopping made easy
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-decoration decoration-one"></div>
+        <div class="brand-decoration decoration-two"></div>
+
+        <div class="brand-footer">
+            <span data-en="Little styles. Big smiles."
+                  data-am="ትንሽ ስታይል። ትልቅ ፈገግታ።">
+                Little styles. Big smiles.
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIGNUP SECTION -->
+    <div class="signup-form-section">
+
+        <div class="form-topbar">
+
+            <a href="{% url 'home' %}" class="back-home">
+                <i class="bi bi-arrow-left"></i>
+                <span data-en="Back to Home"
+                      data-am="ወደ መነሻ ገጽ">
+                    Back to Home
+                </span>
+            </a>
+
+            <button type="button" id="languageToggle" class="language-btn">
+                አማ
+            </button>
+
+        </div>
+
+
+        <div class="signup-form-container">
+
+            <div class="form-heading">
+
+                <div class="heading-icon">
+                    <i class="bi bi-person-heart"></i>
+                </div>
+
+                <h2 data-en="Create Your Account"
+                    data-am="መለያዎን ይፍጠሩ">
+                    Create Your Account
+                </h2>
+
+                <p data-en="Join our little fashion family today!"
+                   data-am="ዛሬ የቤኩ ፋሽን ቤተሰብ ይሁኑ!">
+                    Join our little fashion family today!
+                </p>
+
+            </div>
+
+
+            <!-- Django Messages -->
+            {% if messages %}
+                <div class="message-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                             role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <!-- SIGNUP FORM -->
+            <form method="POST" action="{% url 'signup' %}" id="signupForm">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="first_name"
+                               data-en="First Name"
+                               data-am="ስም">
+                            First Name
+                        </label>
+
+                        <div class="input-wrapper">
+                            <i class="bi bi-person"></i>
+
+                            <input type="text"
+                                   id="first_name"
+                                   name="first_name"
+                                   placeholder="Enter first name"
+                                   data-en-placeholder="Enter first name"
+                                   data-am-placeholder="የመጀመሪያ ስም ያስገቡ"
+                                   value="{{ request.POST.first_name|default:'' }}"
+                                   autocomplete="given-name"
+                                   required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6 mb-3">
+
+                        <label for="last_name"
+                               data-en="Last Name"
+                               data-am="የአባት ስም">
+                            Last Name
+                        </label>
+
+                        <div class="input-wrapper">
+                            <i class="bi bi-person"></i>
+
+                            <input type="text"
+                                   id="last_name"
+                                   name="last_name"
+                                   placeholder="Enter last name"
+                                   data-en-placeholder="Enter last name"
+                                   data-am-placeholder="የአባት ስም ያስገቡ"
+                                   value="{{ request.POST.last_name|default:'' }}"
+                                   autocomplete="family-name"
+                                   required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="username"
+                           data-en="Username"
+                           data-am="የተጠቃሚ ስም">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="bi bi-at"></i>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Choose a username"
+                               data-en-placeholder="Choose a username"
+                               data-am-placeholder="የተጠቃሚ ስም ይምረጡ"
+                               value="{{ request.POST.username|default:'' }}"
+                               autocomplete="username"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="email"
+                           data-en="Email Address"
+                           data-am="የኢሜይል አድራሻ">
+                        Email Address
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="bi bi-envelope"></i>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email address"
+                               data-en-placeholder="Enter your email address"
+                               data-am-placeholder="የኢሜይል አድራሻዎን ያስገቡ"
+                               value="{{ request.POST.email|default:'' }}"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="password1"
+                           data-en="Password"
+                           data-am="የይለፍ ቃል">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="bi bi-lock"></i>
+
+                        <input type="password"
+                               id="password1"
+                               name="password1"
+                               placeholder="Create a password"
+                               data-en-placeholder="Create a password"
+                               data-am-placeholder="የይለፍ ቃል ይፍጠሩ"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="password1"
+                                aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label for="password2"
+                           data-en="Confirm Password"
+                           data-am="የይለፍ ቃሉን ያረጋግጡ">
+                        Confirm Password
+                    </label>
+
+                    <div class="input-wrapper">
+                        <i class="bi bi-shield-lock"></i>
+
+                        <input type="password"
+                               id="password2"
+                               name="password2"
+                               placeholder="Confirm your password"
+                               data-en-placeholder="Confirm your password"
+                               data-am-placeholder="የይለፍ ቃልዎን ያረጋግጡ"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-target="password2"
+                                aria-label="Show password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="terms-note">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <span data-en="Your information is protected. We'll send a verification code to your email."
+                          data-am="መረጃዎ ደህንነቱ የተጠበቀ ነው። የማረጋገጫ ኮድ ወደ ኢሜይልዎ እንልካለን።">
+                        Your information is protected. We'll send a verification code to your email.
+                    </span>
+
+                </div>
+
+
+                <button type="submit" class="signup-btn">
+
+                    <span data-en="Create Account"
+                          data-am="መለያ ይፍጠሩ">
+                        Create Account
+                    </span>
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="signin-link">
+
+                <span data-en="Already have an account?"
+                      data-am="አስቀድመው መለያ አለዎት?">
+                    Already have an account?
+                </span>
+
+                <a href="{% url 'signin' %}"
+                   data-en="Sign In"
+                   data-am="ይግቡ">
+                    Sign In
+                </a>
+
+            </div>
+
+            <p class="copyright">
+                © {% now "Y" %} Becu Kids Fashion.
+                <span data-en="All rights reserved."
+                      data-am="መብቱ በሕግ የተጠበቀ ነው።">
+                    All rights reserved.
+                </span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/signup.js' %}"></script>
+
+</body>
+</html>

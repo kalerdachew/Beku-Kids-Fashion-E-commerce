@@ -1,0 +1,505 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Becu Kids Fashion</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg checkout-navbar">
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <span class="brand-icon"><i class="bi bi-stars"></i></span>
+            Becu <span>Kids Fashion</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+               </li>
+                     <a class="nav-link" href="{% url 'signout' %}"
+                       data-en="Logout" data-am="ዘግተህ ውጣ">Logout</a>
+                <li> 
+
+            <button class="language-btn" id="languageToggle" type="button">
+                አማ
+            </button>
+
+            <a href="{% url 'cart' %}" class="back-cart-btn">
+                <i class="bi bi-arrow-left"></i>
+                <span data-en="Back to Cart" data-am="ወደ ጋሪ ተመለስ">
+                    Back to Cart
+                </span>
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- CHECKOUT HERO -->
+<section class="checkout-hero">
+
+    <div class="container text-center">
+
+        <div class="checkout-hero-icon">
+            <i class="bi bi-bag-check-fill"></i>
+        </div>
+
+        <h1 data-en="Complete Your Order"
+            data-am="ትዕዛዝዎን ያጠናቅቁ">
+            Complete Your Order
+        </h1>
+
+        <p data-en="Just a few more details before your order is placed!"
+           data-am="ትዕዛዝዎን ከማስገባትዎ በፊት ጥቂት ዝርዝሮች ብቻ!">
+            Just a few more details before your order is placed!
+        </p>
+
+        <div class="checkout-steps">
+
+            <div class="step completed">
+                <span><i class="bi bi-check-lg"></i></span>
+                <small data-en="Shopping Cart" data-am="የግዢ ጋሪ">Shopping Cart</small>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step active">
+                <span>2</span>
+                <small data-en="Checkout" data-am="ትዕዛዝ">Checkout</small>
+            </div>
+
+            <div class="step-line"></div>
+
+            <div class="step">
+                <span>3</span>
+                <small data-en="Complete" data-am="ተጠናቋል">Complete</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHECKOUT CONTENT -->
+<section class="checkout-section">
+
+    <div class="container">
+
+        <form id="checkoutForm"
+                        data-order-url="{% url 'create_order' %}"
+                         data-home-url="{% url 'home' %}">
+
+            <div class="row g-4">
+
+                <!-- CUSTOMER DETAILS -->
+                <div class="col-lg-7">
+
+                    <!-- CUSTOMER INFORMATION -->
+                    <div class="checkout-card">
+
+                        <div class="section-heading">
+
+                            <div class="heading-icon teal-icon">
+                                <i class="bi bi-person-fill"></i>
+                            </div>
+
+                            <div>
+                                <h3 data-en="Customer Information"
+                                    data-am="የደንበኛ መረጃ">
+                                    Customer Information
+                                </h3>
+
+                                <p data-en="Tell us who is placing this order."
+                                   data-am="ትዕዛዙን የሚያስገባው ማን እንደሆነ ይንገሩን።">
+                                    Tell us who is placing this order.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label for="customerName" class="form-label"
+                                   data-en="Full Name"
+                                   data-am="ሙሉ ስም">
+                                Full Name
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="bi bi-person"></i>
+
+                                <input type="text"
+                                       class="form-control"
+                                       id="customerName"
+                                       placeholder="Enter your full name"
+                                       data-en-placeholder="Enter your full name"
+                                       data-am-placeholder="ሙሉ ስምዎን ያስገቡ"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <div class="mb-2">
+
+                            <label for="customerPhone" class="form-label"
+                                   data-en="Phone Number"
+                                   data-am="ስልክ ቁጥር">
+                                Phone Number
+                            </label>
+
+                            <div class="input-wrapper">
+                                <i class="bi bi-telephone"></i>
+
+                                <input type="tel"
+                                       class="form-control"
+                                       id="customerPhone"
+                                       placeholder="e.g. 09XXXXXXXX"
+                                       data-en-placeholder="e.g. 09XXXXXXXX"
+                                       data-am-placeholder="ለምሳሌ 09XXXXXXXX"
+                                       pattern="(\+251|0)?[0-9]{9}"
+                                       required>
+                            </div>
+
+                            <small class="input-help"
+                                   data-en="Enter a valid Ethiopian phone number."
+                                   data-am="ትክክለኛ የኢትዮጵያ ስልክ ቁጥር ያስገቡ።">
+                                Enter a valid Ethiopian phone number.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DELIVERY INFORMATION -->
+                    <div class="checkout-card">
+
+                        <div class="section-heading">
+
+                            <div class="heading-icon pink-icon">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+
+                            <div>
+                                <h3 data-en="Delivery Information"
+                                    data-am="የማድረሻ መረጃ">
+                                    Delivery Information
+                                </h3>
+
+                                <p data-en="Where should we deliver your order?"
+                                   data-am="ትዕዛዝዎን የት እናድርስ?">
+                                    Where should we deliver your order?
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label for="customerCity"
+                                       class="form-label"
+                                       data-en="City"
+                                       data-am="ከተማ">
+                                    City
+                                </label>
+
+                                <div class="input-wrapper">
+                                    <i class="bi bi-buildings"></i>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="customerCity"
+                                           placeholder="e.g. Addis Ababa"
+                                           data-en-placeholder="e.g. Addis Ababa"
+                                           data-am-placeholder="ለምሳሌ አዲስ አበባ"
+                                           required>
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="customerArea"
+                                       class="form-label"
+                                       data-en="Area / Sub-city"
+                                       data-am="አካባቢ / ክፍለ ከተማ">
+                                    Area / Sub-city
+                                </label>
+
+                                <div class="input-wrapper">
+                                    <i class="bi bi-pin-map"></i>
+
+                                    <input type="text"
+                                           class="form-control"
+                                           id="customerArea"
+                                           placeholder="Enter your area"
+                                           data-en-placeholder="Enter your area"
+                                           data-am-placeholder="አካባቢዎን ያስገቡ"
+                                           required>
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-12">
+
+                                <label for="customerAddress"
+                                       class="form-label"
+                                       data-en="Full Delivery Address"
+                                       data-am="ሙሉ የማድረሻ አድራሻ">
+                                    Full Delivery Address
+                                </label>
+
+                                <div class="input-wrapper textarea-wrapper">
+                                    <i class="bi bi-house-door"></i>
+
+                                    <textarea class="form-control"
+                                              id="customerAddress"
+                                              rows="4"
+                                              placeholder="Enter your detailed delivery address"
+                                              data-en-placeholder="Enter your detailed delivery address"
+                                              data-am-placeholder="ዝርዝር የማድረሻ አድራሻዎን ያስገቡ"
+                                              required></textarea>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PAYMENT METHOD -->
+                    <div class="checkout-card">
+
+                        <div class="section-heading">
+
+                            <div class="heading-icon yellow-icon">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+
+                            <div>
+                                <h3 data-en="Payment Method"
+                                    data-am="የክፍያ ዘዴ">
+                                    Payment Method
+                                </h3>
+
+                                <p data-en="Choose how you want to pay."
+                                   data-am="እንዴት መክፈል እንደሚፈልጉ ይምረጡ።">
+                                    Choose how you want to pay.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <label class="payment-option" for="cashOnDelivery">
+
+                            <input class="form-check-input"
+                                   type="radio"
+                                   name="paymentMethod"
+                                   id="cashOnDelivery"
+                                   value="Cash on Delivery"
+                                   checked>
+
+                            <div class="payment-icon">
+                                <i class="bi bi-cash-coin"></i>
+                            </div>
+
+                            <div class="payment-details">
+
+                                <strong data-en="Cash on Delivery"
+                                        data-am="በማድረሻ ጊዜ በጥሬ ገንዘብ">
+                                    Cash on Delivery
+                                </strong>
+
+                                <small data-en="Pay when your order arrives."
+                                       data-am="ትዕዛዝዎ ሲደርስ ይክፈሉ።">
+                                    Pay when your order arrives.
+                                </small>
+
+                            </div>
+
+                            <i class="bi bi-check-circle-fill payment-check"></i>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+                <div class="col-lg-5">
+
+                    <div class="order-summary-card">
+
+                        <div class="summary-header">
+
+                            <div>
+                                <h3 data-en="Your Order"
+                                    data-am="የእርስዎ ትዕዛዝ">
+                                    Your Order
+                                </h3>
+
+                                <p data-en="Review your selected items"
+                                   data-am="የመረጧቸውን ምርቶች ይመልከቱ">
+                                    Review your selected items
+                                </p>
+                            </div>
+
+                            <div class="summary-bag-icon">
+                                <i class="bi bi-bag-heart-fill"></i>
+                            </div>
+
+                        </div>
+
+
+                        <div id="checkoutItems" class="checkout-items">
+                            <!-- Products loaded by JavaScript -->
+                        </div>
+
+
+                        <div class="summary-calculations">
+
+                            <div class="summary-row">
+                                <span data-en="Subtotal"
+                                      data-am="ንዑስ ድምር">
+                                    Subtotal
+                                </span>
+
+                                <strong id="checkoutSubtotal">0 Br</strong>
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span data-en="Delivery Fee"
+                                      data-am="የማድረሻ ክፍያ">
+                                    Delivery Fee
+                                </span>
+
+                                <strong id="checkoutDelivery">0 Br</strong>
+
+                            </div>
+
+
+                            <div class="free-delivery-note">
+                                <i class="bi bi-truck"></i>
+
+                                <span data-en="Free delivery!"
+                                      data-am="ነፃ ማድረስ!">
+                                    Free delivery!
+                                </span>
+                            </div>
+
+
+                            <div class="summary-total">
+
+                                <span data-en="Total"
+                                      data-am="ጠቅላላ">
+                                    Total
+                                </span>
+
+                                <strong id="checkoutTotal">0 Br</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="place-order-btn"
+                                id="placeOrderBtn">
+
+                            <span data-en="Place Order"
+                                  data-am="ትዕዛዝ ያስገቡ">
+                                Place Order
+                            </span>
+
+                            <i class="bi bi-arrow-right"></i>
+
+                        </button>
+
+
+                        <div class="secure-note">
+                            <i class="bi bi-shield-check"></i>
+
+                            <span data-en="Your order information is kept private."
+                                  data-am="የትዕዛዝ መረጃዎ በግላዊነት ይጠበቃል።">
+                                Your order information is kept private.
+                            </span>
+                        </div>
+
+
+                        <a href="{% url 'shop' %}" class="continue-shopping">
+                            <i class="bi bi-arrow-left"></i>
+
+                            <span data-en="Continue Shopping"
+                                  data-am="ግዢዎን ይቀጥሉ">
+                                Continue Shopping
+                            </span>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="checkout-footer">
+
+    <div class="container text-center">
+
+        <p>
+            <i class="bi bi-stars"></i>
+            Becu Kids Fashion
+        </p>
+
+        <small data-en="Making every little moment fashionable."
+               data-am="እያንዳንዱን ትንሽ ቅጽበት ውብ እናደርጋለን።">
+            Making every little moment fashionable.
+        </small>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/checkout.js' %}"></script>
+
+</body>
+</html>
